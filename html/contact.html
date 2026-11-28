@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Meditation, mindfulness, self-awareness, and simple habits for a calmer lifestyle." name="description"/>
+<title>Meditation &amp; Mindful Moments | Contact</title>
+<link href="../css/styles.css" rel="stylesheet"/>
+<style>
+.field-error {
+  display: none;
+  color: #b42318;
+  font-size: 0.9rem;
+  margin: 4px 0 10px;
+  font-weight: 600;
+}
+.field-error.show { display: block; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: #b42318;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="home.html">Meditation <span>&amp; Mindful Moments</span></a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" onclick="toggleMenu()" type="button">☰</button>
+<button class="theme-toggle" type="button" aria-label="Toggle color theme">🌙 Dark mode</button>
+<nav aria-label="Main navigation">
+<a data-page="home" href="home.html">Home</a>
+<a data-page="about" href="about.html">About</a>
+<a data-page="blog" href="blog.html">Blog</a>
+<a data-page="detail" href="blog-details.html">Blog Details</a>
+<a aria-current="page" class="active" data-page="contact" href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="page-content" id="contact">
+<div class="pagehero"><h1>Contact Us</h1><p>Have a question, suggestion, or topic you would like us to explore?</p></div>
+<div class="section contactgrid"><div class="contactinfo"><h2>Let's Connect</h2><p>We love hearing from readers interested in meditation, mindfulness, and intentional living.</p><p><strong>Email:</strong> hello@mindfulmoments.example</p><p><strong>Location:</strong> Kathmandu, Nepal</p><p><strong>Response:</strong> Usually within 2–3 working days.</p></div>
+<form id="contact-form" novalidate="">
+<h2 style="font-family:Georgia,serif;color:#27443a">Send a Message</h2>
+<label for="contact-name">Name <span aria-hidden="true">*</span></label>
+<input aria-describedby="name-error" autocomplete="name" id="contact-name" minlength="2" name="name" placeholder="Enter your full name" required=""/>
+<small aria-live="polite" class="field-error" id="name-error"></small>
+<label for="contact-email">Email <span aria-hidden="true">*</span></label>
+<input aria-describedby="email-error" autocomplete="email" id="contact-email" name="email" placeholder="Enter your email address" required="" type="email"/>
+<small aria-live="polite" class="field-error" id="email-error"></small>
+<label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+<input aria-describedby="subject-error" id="contact-subject" minlength="3" name="subject" placeholder="Enter the subject" required=""/>
+<small aria-live="polite" class="field-error" id="subject-error"></small>
+<label for="contact-message">Message <span aria-hidden="true">*</span></label>
+<textarea aria-describedby="message-error" id="contact-message" minlength="10" name="message" placeholder="Write your message (at least 10 characters)" required=""></textarea>
+<small aria-live="polite" class="field-error" id="message-error"></small>
+<p aria-live="polite" class="form-feedback" id="form-feedback" role="status"></p>
+<button class="btn" type="submit">Send Message</button>
+</form></div>
+</section>
+</main>
+<footer class="site-footer">
+<p>© 2026 Meditation &amp; Mindful Moments. All rights reserved.</p>
+<p><a href="sitemap.html">Sitemap</a></p>
+</footer>
+<script>
+// Show the same red inline error beside every empty or invalid field.
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  const fields = [
+    { input: document.getElementById('contact-name'), error: document.getElementById('name-error') },
+    { input: document.getElementById('contact-email'), error: document.getElementById('email-error') },
+    { input: document.getElementById('contact-subject'), error: document.getElementById('subject-error') },
+    { input: document.getElementById('contact-message'), error: document.getElementById('message-error') }
+  ];
+  let submittedAttempt = false;
+  const errorText = 'Please fill in the required field.';
+
+  function isValid(input) {
+    if (!input.value.trim()) return false;
+    if (input.type === 'email' && !input.validity.valid) return false;
+    if (input.id === 'contact-name' && input.value.trim().length < 2) return false;
+    if (input.id === 'contact-subject' && input.value.trim().length < 3) return false;
+    if (input.id === 'contact-message' && input.value.trim().length < 10) return false;
+    return true;
+  }
+
+  function updateField(field) {
+    const valid = isValid(field.input);
+    field.error.textContent = valid ? '' : errorText;
+    field.error.classList.toggle('show', submittedAttempt && !valid);
+    field.input.setAttribute('aria-invalid', submittedAttempt && !valid ? 'true' : 'false');
+    return valid;
+  }
+
+  fields.forEach(field => {
+    field.input.addEventListener('input', () => {
+      if (submittedAttempt) updateField(field);
+    });
+  });
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    submittedAttempt = true;
+    const allValid = fields.map(updateField).every(Boolean);
+    if (!allValid) {
+      const firstInvalid = fields.find(field => !isValid(field.input));
+      if (firstInvalid) firstInvalid.input.focus();
+      return;
+    }
+    alert('Thank you! Your form is complete. This demo form does not send messages to a server yet.');
+    contactForm.reset();
+    submittedAttempt = false;
+    fields.forEach(field => {
+      field.error.textContent = '';
+      field.error.classList.remove('show');
+      field.input.removeAttribute('aria-invalid');
+    });
+  });
+}
+</script><script src="../js/script.js" defer></script>
+</body>
+</html>
